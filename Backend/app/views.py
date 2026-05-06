@@ -7,7 +7,7 @@ from django.db import connection
 import json
 import random
 import string
-from openai import OpenAI
+import httpx
 from datetime import datetime
 from dotenv import load_dotenv
 import os
@@ -43,10 +43,12 @@ def process_voice(request):
             
             print("User said:", transcript)
             
-            openai_client = OpenAI(
-                api_key=os.getenv("GROQ_API_KEY"),
-                base_url="https://api.groq.com/openai/v1",
-            )
+            api_key = os.getenv("OPENROUTER_API_KEY")
+            url = "https://openrouter.ai/api/v1/chat/completions"
+            headers = {
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json"
+            }
             
             with connection.cursor() as cursor:
                 cursor.execute("SELECT FoodName, Price, Category FROM FoodItems")
@@ -140,9 +142,9 @@ Based on the user's voice input, respond with ONE of these command types:
 Return ONLY the JSON object, no additional text.
 """
             
-            response = openai_client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
-                messages=[
+            payload = {
+                "model": "baidu/cobuddy:free",
+                "messages": [
                     {
                         "role": "system",
                         "content": "You are a helpful food ordering assistant. Always respond with valid JSON only."
@@ -151,23 +153,28 @@ Return ONLY the JSON object, no additional text.
                         "role": "user",
                         "content": prompt
                     }
-                ],
-                temperature=0.7,
-                max_tokens=500
-            )
+                ]
+            }
             
-            print("AI Response:", response.choices[0].message.content)
+            response = httpx.post(url, headers=headers, json=payload, timeout=30)
             
-            try:
-                command_data = json.loads(response.choices[0].message.content)
-            except:
-                command_data = {
-                    "command": "UNKNOWN",
-                    "response": response.choices[0].message.content
-                }
+            if response.status_code == 200:
+                data = response.json()
+                print("AI Response:", data["choices"][0]["message"]["content"])
+                
+                try:
+                    command_data = json.loads(data["choices"][0]["message"]["content"])
+                except:
+                    command_data = {
+                        "command": "UNKNOWN",
+                        "response": data["choices"][0]["message"]["content"]
+                    }
+            else:
+                print("Error:", response.text)
+                return JsonResponse({"error": "AI service error"}, status=500)
             
             return JsonResponse({
-                "status": "Received ✅",
+                "status": "Received ",
                 "transcript": transcript,
                 "aiResponse": command_data
             })
