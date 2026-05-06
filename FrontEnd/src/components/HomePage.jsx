@@ -1,84 +1,110 @@
-import React, { useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import './CSS/Hero.css'
+import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import './CSS/Hero.css';
 import ItemsPage from './ItemsPage';
 
+const PARTICLES = ['🍕', '🍔', '🍟', '🌮', '🍩', '🥗', '🍣', '🍜'];
+
 const HomePage = () => {
+  const particleRef = useRef(null);
+
   useEffect(() => {
-    const particles = document.createElement('div');
-    particles.className = 'particles';
-    
-    for (let i = 0; i < 20; i++) {
-      const particle = document.createElement('div');
-      particle.className = 'particle';
-      particle.style.left = Math.random() * 100 + '%';
-      particle.style.animationDelay = Math.random() * 10 + 's';
-      particle.style.animationDuration = 10 + Math.random() * 10 + 's';
-      particles.appendChild(particle);
-    }
-    
-    document.querySelector('.outerHero').appendChild(particles);
-    
-    return () => {
-      if (particles.parentNode) {
-        particles.remove();
-      }
-    };
+    // particles are rendered via JSX now, no DOM manipulation needed
   }, []);
 
   return (
     <>
-        <div className='outerHero'>
-            <div className='Hero'>
-                <div className='HeroContent'>
-                    <h1>
-                        <span className='line'>DELICIOUS</span>
-                        <span className='line'>
-                            <span className='gradient-text'>FOOD</span>
-                        </span>
-                        <span className='line'>DELIVERED TO YOU</span>
-                    </h1>
-                    <p>Experience the best cuisine from top restaurants in your city. Fresh, hot, and delivered right to your doorstep in under 20 minutes.</p>
-                    <div className='HeroButtons'>
-                        <a href="#items">
-                            <button className='HeroButtonPrimary'>ORDER NOW →</button>
-                        </a>
-                        <Link to="/about">
-                            <button className='HeroButton'>LEARN MORE</button>
-                        </Link>
-                    </div>
-                    
-
-                    <div className='HeroFeatures'>
-                        <div className='feature-item'>
-                            <span className='feature-number'>500+</span>
-                            <span className='feature-label'>Restaurants</span>
-                        </div>
-                        <div className='feature-item'>
-                            <span className='feature-number'>20min</span>
-                            <span className='feature-label'>Delivery</span>
-                        </div>
-                        <div className='feature-item'>
-                            <span className='feature-number'>50k+</span>
-                            <span className='feature-label'>Happy Customers</span>
-                        </div>
-                    </div>
-                </div>
-                <div className='HeroImage'>
-                    <div className='blob-1'></div>
-                    <div className='blob-2'></div>
-                    <img src="ECHOEATS.png" alt="Delicious Food" />
-                    <div className='floating-element floating-1'>⚡</div>
-                    <div className='floating-element floating-2'>🔥</div>
-                    <div className='floating-element floating-3'>🍕</div>
-                </div>
-            </div>
+      {/* ── HERO ──────────────────────────────────────────── */}
+      <section className="hero-section">
+        {/* Drifting background particles */}
+        <div className="hero-particles" ref={particleRef}>
+          {PARTICLES.map((p, i) => (
+            <span
+              key={i}
+              className="hero-particle"
+              style={{
+                left: `${(i * 13) % 100}%`,
+                animationDuration: `${15 + (i % 5) * 4}s`,
+                animationDelay: `${i * 2}s`,
+              }}
+            >
+              {p}
+            </span>
+          ))}
         </div>
-        <ItemsPage  />
-        
+
+        <div className="hero-grid">
+          {/* ── Left ── */}
+          <div className="hero-left">
+            <span className="hero-badge">
+              <span className="hero-badge-dot" />
+              Fast • Fresh • 20 Min
+            </span>
+
+            <h1 className="hero-title">
+              DELICIOUS<br />
+              <span className="gradient">FOOD</span><br />
+              DELIVERED<br />
+              TO YOU
+            </h1>
+
+            <p className="hero-subtitle">
+              Fresh, hot, and delivered right to your doorstep in under 20 minutes.
+            </p>
+
+            <div className="hero-buttons">
+              <a href="#items" className="btn-primary">
+                ORDER NOW
+                <span className="arrow">→</span>
+              </a>
+              <Link to="/about" className="btn-outline">
+                LEARN MORE
+              </Link>
+            </div>
+
+            <div className="hero-stats">
+              {[
+                { v: '500+',  l: 'Restaurants' },
+                { v: '20min', l: 'Delivery' },
+                { v: '50k+',  l: 'Happy Customers' },
+              ].map((s) => (
+                <div key={s.l}>
+                  <div className="stat-value">{s.v}</div>
+                  <div className="stat-label">{s.l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* ── Right – 3D Bowl ── */}
+          <div className="hero-image-wrap">
+            {/* Glowing blobs */}
+            <div className="blob blob-1" />
+            <div className="blob blob-2" />
+
+            {/* Rotating rings */}
+            <div className="ring ring-1" />
+            <div className="ring ring-2" />
+
+            {/* Bowl image */}
+            <img
+              src="/hero-bowl.png"
+              alt="Delicious food bowl"
+              className="hero-bowl"
+            />
+
+            {/* Floating emojis */}
+            <span className="float-emoji e1">⚡</span>
+            <span className="float-emoji e2">🔥</span>
+            <span className="float-emoji e3">🍕</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ── MENU ──────────────────────────────────────────── */}
+      <ItemsPage />
     </>
+  );
+};
 
-  )
-}
-
-export default HomePage
+export default HomePage;

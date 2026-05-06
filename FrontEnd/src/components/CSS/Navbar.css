@@ -1,185 +1,76 @@
-.outerNavbar{
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 0;
-}
-.Navbar{
-    width: 95%;
-    background-color: #a75e3d;
-    height: 50px;
-    display: flex;
-    justify-content: space-between;
-    border-radius: 24px;
-    align-items: center;
+/* Navbar styles are in Hero.css design tokens; only user dropdown lives here */
+
+/* User avatar */
+.nav-user {
+  position: relative;
 }
 
-.LogoImage{
-    position: relative;
-    top: 1.5px;
+.nav-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  color: var(--brand-fg);
+  display: grid;
+  place-items: center;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-glow);
+  transition: transform 0.2s;
 }
 
-img{
-    border-radius: 50%;
-    height: 50px;
-}
+.nav-avatar:hover { transform: scale(1.08); }
 
-.NavButtons{
-    position: relative;
-    right: 20px;
-    display: flex;
-    gap: 20px;
-    align-items: center;
-}
-
-.navbut{
-    width: 100px;
-    border-radius: 20px;
-    height: 30px;
-    background-color: #FFFFFF33;
-    border: none;
-    color: white;
-    font-size: 18px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.navbut:hover {
-    background-color: #FFFFFF66;
-}
-
-.navbutloin{
-    width: 170px;
-    border-radius: 20px;
-    height: 30px;
-    background-color: #FFFFFF33;
-    border: none;
-    color: white;
-    font-size: 18px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.navbutloin:hover {
-    background-color: #FFFFFF66;
-}
-
-.user-profile {
-    position: relative;
-    display: flex;
-    align-items: center;
-    margin-left: 5px;
-}
-
-.profile-circle {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #a75e3d, #c47a5a);
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border: 2px solid #ffffff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-.profile-circle:hover {
-    transform: scale(1.05);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-/* Dropdown Menu */
-.profile-dropdown {
-    position: absolute;
-    top: 50px;
-    right: 0;
-    width: 180px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    z-index: 1000;
-    animation: slideDown 0.2s ease;
-    border: 1px solid #f0f0f0;
+/* Dropdown */
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  min-width: 180px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  overflow: hidden;
+  z-index: 200;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+  animation: slideDown 0.18s ease;
 }
 
 @keyframes slideDown {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-.profile-dropdown a {
-    text-decoration: none;
-    color: #1a1a1a;
+.nav-dropdown a {
+  text-decoration: none;
+  color: inherit;
 }
 
-.dropdown-item {
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: all 0.2s ease;
-    cursor: pointer;
-    font-size: 14px;
+.nav-dropdown-item {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: var(--fg);
+  cursor: pointer;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.dropdown-item:hover {
-    background-color: #f5f5f5;
+.nav-dropdown-item:hover {
+  background: rgba(0, 0, 0, 0.05);
 }
 
-.dropdown-item.logout:hover {
-    background-color: #ffeeee;
-    color: #ff4444;
+.nav-dropdown-item.logout:hover {
+  background: #ffeeee;
+  color: #ff4444;
 }
 
-.dropdown-icon {
-    font-size: 18px;
-    width: 20px;
-    text-align: center;
-}
-
-.dropdown-divider {
-    height: 1px;
-    background-color: #f0f0f0;
-    margin: 5px 0;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .NavButtons {
-        gap: 10px;
-        right: 10px;
-    }
-    
-    .navbut {
-        width: 70px;
-        font-size: 14px;
-    }
-    
-    .navbutloin {
-        width: 120px;
-        font-size: 14px;
-    }
-    
-    .profile-circle {
-        width: 35px;
-        height: 35px;
-        font-size: 14px;
-    }
-    
-    .profile-dropdown {
-        width: 160px;
-    }
+.nav-dropdown-divider {
+  height: 1px;
+  background: var(--border);
+  border: none;
+  margin: 0.25rem 0;
 }
